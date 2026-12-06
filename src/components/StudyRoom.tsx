@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookOpen, Coffee, Send, Sparkles, UserPlus, X } from 'lucide-react';
+import { BookOpen, Coffee, Flame, Send, Sparkles, UserPlus, X } from 'lucide-react';
 
 interface Friend {
   id: string;
@@ -45,6 +45,19 @@ const AMBIENT_CHAT = [
   "lets gooo almost done",
 ];
 
+const QUOTES = [
+  { text: "You didn't come this far to only come this far.", vibe: "lock in" },
+  { text: "Small slots today, big glow-up tomorrow.", vibe: "trust the process" },
+  { text: "Future you is watching. Make them proud.", vibe: "main character era" },
+  { text: "Discipline is a flex. Motivation is a bonus.", vibe: "no excuses" },
+  { text: "One focus session at a time. That's the cheat code.", vibe: "slow grind wins" },
+  { text: "Doubt kills more dreams than failure ever will.", vibe: "bet on yourself" },
+  { text: "You vs. you. And you're winning.", vibe: "unstoppable" },
+  { text: "Study now, flex later.", vibe: "quiet grind" },
+  { text: "Your only limit is the story you keep telling.", vibe: "rewrite it" },
+  { text: "Consistency hits different. Keep showing up.", vibe: "every single day" },
+];
+
 let msgCounter = 100;
 
 export default function StudyRoom() {
@@ -53,6 +66,7 @@ export default function StudyRoom() {
   const [draft, setDraft] = useState('');
   const [showInvite, setShowInvite] = useState(false);
   const [inviteCode, setInviteCode] = useState('');
+  const [quoteIdx, setQuoteIdx] = useState(() => Math.floor(Math.random() * QUOTES.length));
   const chatRef = useRef<HTMLDivElement>(null);
 
   // simulate friends chatting periodically
@@ -66,6 +80,12 @@ export default function StudyRoom() {
       });
     }, 12000);
     return () => clearInterval(timer);
+  }, []);
+
+  // rotate the motivation quote every 15s
+  useEffect(() => {
+    const t = setInterval(() => setQuoteIdx((i) => (i + 1) % QUOTES.length), 15000);
+    return () => clearInterval(t);
   }, []);
 
   useEffect(() => {
@@ -113,7 +133,7 @@ export default function StudyRoom() {
     <div className="flex flex-col gap-4 h-full">
       <div className="flex items-center justify-between">
         <h3 className="font-semibold text-white flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-sky-200" /> Study Room
+          <BookOpen className="w-4 h-4 text-sky-200" /> Study Room &amp; Motivation
         </h3>
         <button
           onClick={() => setShowInvite(true)}
@@ -122,6 +142,28 @@ export default function StudyRoom() {
           <UserPlus className="w-3.5 h-3.5" /> Invite
         </button>
       </div>
+
+      {/* Motivation quote */}
+      <motion.div
+        key={quoteIdx}
+        initial={{ opacity: 0, y: 8, rotateX: -8 }}
+        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+        transition={{ duration: 0.4 }}
+        className="rounded-2xl p-4 bg-gradient-to-br from-pink-400/20 via-violet-400/15 to-sky-400/15 border border-white/15"
+      >
+        <p className="text-sm font-semibold text-white/95 leading-snug">“{QUOTES[quoteIdx].text}”</p>
+        <div className="flex items-center justify-between mt-2.5">
+          <span className="text-[10px] uppercase tracking-wider text-pink-200 font-bold flex items-center gap-1">
+            <Flame className="w-3 h-3" /> {QUOTES[quoteIdx].vibe}
+          </span>
+          <button
+            onClick={() => setQuoteIdx((i) => (i + 1) % QUOTES.length)}
+            className="text-[11px] font-semibold text-white/70 hover:text-white px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
+          >
+            New quote
+          </button>
+        </div>
+      </motion.div>
 
       {/* Friends list */}
       <div className="space-y-1.5">
