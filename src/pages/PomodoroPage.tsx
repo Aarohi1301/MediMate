@@ -1,20 +1,22 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Sparkles } from 'lucide-react';
 import SceneryBackground from '@/components/SceneryBackground';
 import SceneryCanvas from '@/components/SceneryCanvas';
 import ThemeBar from '@/components/ThemeBar';
 import AudioMixer from '@/components/AudioMixer';
-import PomodoroTimer from '@/components/PomodoroTimer';
+import PomodoroTimer, { type TimerState } from '@/components/PomodoroTimer';
+import GamesArcade from '@/components/GamesArcade';
 import Notes from '@/components/Notes';
 import StudyRoom from '@/components/StudyRoom';
 import QuickQuiz from '@/components/QuickQuiz';
-import CatchStars from '@/components/CatchStars';
 import type { SceneryId } from '@/lib/scenery';
 
 export default function PomodoroPage() {
   const [scenery, setScenery] = useState<SceneryId>('sakura');
   const [zenMode, setZenMode] = useState(false);
+  const [timerState, setTimerState] = useState<TimerState | null>(null);
+  const handleTimerState = useCallback((s: TimerState) => setTimerState(s), []);
 
   return (
     <div className="relative min-h-screen text-white">
@@ -56,7 +58,7 @@ export default function PomodoroPage() {
             layout
             className={`lg:sticky lg:top-8 ${zenMode ? 'lg:col-span-3' : 'lg:col-span-1'} rounded-3xl glass p-6 sm:p-8 flex justify-center`}
           >
-            <PomodoroTimer zenMode={zenMode} />
+            <PomodoroTimer zenMode={zenMode} onStateChange={handleTimerState} />
           </motion.section>
 
           {/* Dashboard bento grid — hidden in Zen Mode */}
@@ -78,7 +80,7 @@ export default function PomodoroPage() {
                 <Notes />
               </section>
               <section className="rounded-3xl glass-strong p-5">
-                <CatchStars highlight={false} />
+                <GamesArcade timerState={timerState} />
               </section>
             </motion.div>
           )}

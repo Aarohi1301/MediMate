@@ -27,7 +27,12 @@ function loadHighScore(): number {
   return Number(localStorage.getItem('pomodoro-completed') || 0);
 }
 
-export default function PomodoroTimer({ zenMode }: { zenMode: boolean }) {
+export interface TimerState {
+  onBreak: boolean;
+  secondsLeft: number;
+}
+
+export default function PomodoroTimer({ zenMode, onStateChange }: { zenMode: boolean; onStateChange?: (s: TimerState) => void }) {
   const [phase, setPhase] = useState<Phase>('focus');
   const [slot, setSlot] = useState(0); // completed focus slots, 0..5
   const [secondsLeft, setSecondsLeft] = useState(FOCUS_MIN * 60);
@@ -35,6 +40,11 @@ export default function PomodoroTimer({ zenMode }: { zenMode: boolean }) {
   const [completedAll, setCompletedAll] = useState(false);
   const [totalCompleted, setTotalCompleted] = useState(loadHighScore);
   const intervalRef = useRef<number>(0);
+
+  // report break status upward so games can enforce the break-only rule
+  useEffect(() => {
+    onStateChange?.({ onBreak: phase !== 'focus', secondsLeft });
+  }, [phase, secondsLeft, onStateChange]);
 
   const info = phaseInfo[phase];
   const total = info.minutes * 60;
