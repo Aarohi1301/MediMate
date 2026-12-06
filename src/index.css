@@ -1,47 +1,69 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-family: 'Quicksand', 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
-/* range slider styling */
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/10 border border-white/20;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  .glass-strong {
+    @apply backdrop-blur-2xl bg-[#2a2440]/70 border border-white/15;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .shadow-glow {
+    box-shadow: 0 0 24px rgba(244, 164, 220, 0.35), 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* pastel range slider for the mixer */
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
-  height: 8px;
   border-radius: 9999px;
-  background: linear-gradient(to right, #2dd4bf var(--fill, 50%), #e2f5f2 var(--fill, 50%));
+  background: linear-gradient(to right, #f9a8d4 var(--fill, 50%), rgba(255, 255, 255, 0.15) var(--fill, 50%));
   outline: none;
+  height: 6px;
 }
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 24px;
-  height: 24px;
+  width: 16px;
+  height: 16px;
   border-radius: 9999px;
-  background: #ffffff;
-  border: 3px solid #14b8a6;
-  box-shadow: 0 2px 8px rgba(20, 184, 166, 0.35);
+  background: #fff;
+  box-shadow: 0 0 8px rgba(249, 168, 212, 0.8);
   cursor: pointer;
-  transition: transform 0.15s ease;
-}
-input[type='range']::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
 }
 input[type='range']::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
+  width: 16px;
+  height: 16px;
+  border: none;
   border-radius: 9999px;
-  background: #ffffff;
-  border: 3px solid #14b8a6;
-  box-shadow: 0 2px 8px rgba(20, 184, 166, 0.35);
+  background: #fff;
+  box-shadow: 0 0 8px rgba(249, 168, 212, 0.8);
   cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
 }
